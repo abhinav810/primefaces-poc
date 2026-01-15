@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>PrimeFaces POC</title>
+    <h:outputStylesheet library="webjars" name="primeflex/3.3.0/primeflex.min.css" />
+    <h:outputStylesheet name="css/custom.css" />
+</h:head>
+
+<h:body>
+    <h:form id="mainForm">
+
+        <div class="top-bar flex align-items-center justify-content-between mb-2">
+            <div class="flex align-items-center gap-2">
+                <i class="pi pi-th-large text-2xl text-teal mr-2"></i>
+                <p:commandButton value="Data Load" icon="pi pi-upload" styleClass="bg-teal rounded-button" />
+
+                <p:selectOneMenu value="Dataset 1" styleClass="ml-2">
+                    <f:selectItem itemLabel="Dataset 1" itemValue="Dataset 1"/>
+                </p:selectOneMenu>
+
+                <p:button value="History" icon="pi pi-clock" styleClass="ui-button-flat ui-button-plain" />
+                <p:button value="Forecasting" icon="pi pi-chart-bar" styleClass="ui-button-flat ui-button-plain" />
+                <p:button value="Composition" icon="pi pi-clone" styleClass="ui-button-flat ui-button-plain" />
+            </div>
+
+            <div class="flex align-items-center gap-2">
+                <p:commandButton value="Segmentation" icon="pi pi-sitemap" styleClass="bg-teal" />
+                <p:button value="Manage Datasets" icon="pi pi-table" styleClass="ui-button-flat ui-button-plain" />
+            </div>
+        </div>
+
+        <div class="grid formgrid p-3 align-items-center">
+            <div class="col-fixed" style="width:50px">
+                <i class="pi pi-database text-xl"></i>
+            </div>
+            <div class="col-3">
+                <span class="font-bold mr-2">Dataset</span>
+                <p:selectOneMenu value="#{dashboardView.selectedDataset}" style="width: 200px">
+                    <f:selectItem itemLabel="DATACOI3.csv" itemValue="DATACOI3.csv"/>
+                </p:selectOneMenu>
+            </div>
+            <div class="col-4">
+                <span class="font-bold mr-2">Cut Off Date:</span>
+                <p:datePicker value="#{dashboardView.cutOffDate}" showIcon="true" pattern="dd MMMM yyyy" />
+            </div>
+        </div>
+
+        <div class="grid p-3 h-full">
+
+            <div class="col-12 md:col-3">
+                <div class="white-panel p-3 h-full">
+                    <h3 class="mt-0">Add to Selection</h3>
+
+                    <p:selectOneButton value="Fields" styleClass="w-full mb-3">
+                        <f:selectItem itemLabel="Fields" itemValue="Fields" />
+                        <f:selectItem itemLabel="Segments" itemValue="Segments" />
+                    </p:selectOneButton>
+
+                    <span class="ui-input-icon-right w-full mb-3">
+                        <i class="pi pi-search" />
+                        <p:inputText placeholder="Search..." styleClass="w-full" />
+                    </span>
+
+                    <p:dataList value="#{dashboardView.availableFields}" var="field"
+                                styleClass="field-list" type="none">
+                        <div class="field-item">
+                            <p:commandLink value="#{field}"
+                                           action="#{dashboardView.toggleField(field)}"
+                                           update=":mainForm:previewTable"
+                                           styleClass="no-underline text-color" />
+                        </div>
+                    </p:dataList>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-3">
+                <div class="flex justify-content-between align-items-center mb-2">
+                    <h3 class="m-0">Selected Segments</h3>
+                    <div>
+                        <p:commandButton icon="pi pi-trash" styleClass="ui-button-danger ui-button-flat rounded-button" />
+                        <p:commandButton icon="pi pi-copy" styleClass="ui-button-secondary ui-button-flat rounded-button" />
+                        <p:commandButton icon="pi pi-plus" styleClass="bg-teal rounded-button" />
+                    </div>
+                </div>
+
+                <p:selectOneMenu styleClass="w-full mb-3">
+                    <f:selectItem itemLabel="Segment Group 1" itemValue="1" />
+                </p:selectOneMenu>
+
+                <div class="white-panel mb-3 flex overflow-hidden" style="min-height: 200px;">
+                    <div class="segment-sidebar">
+                        <i class="pi pi-file"></i>
+                        <i class="pi pi-external-link"></i>
+                        <i class="pi pi-trash"></i>
+                        <i class="pi pi-minus"></i>
+                    </div>
+
+                    <div class="p-3 w-full">
+                        <div class="flex justify-content-between align-items-center mb-3">
+                            <span class="font-bold text-lg">Segment 1</span>
+                            <i class="pi pi-chevron-up text-gray-500"></i>
+                        </div>
+
+                        <div class="flex flex-column gap-3">
+                            <div class="flex justify-content-between border-bottom-1 border-gray-100 pb-2">
+                                <span>Delinquency Status</span>
+                                <div class="flex gap-2 align-items-center">
+                                    <i class="pi pi-sliders-h text-gray-400"></i>
+                                    <i class="pi pi-minus text-gray-400"></i>
+                                </div>
+                            </div>
+                            <div class="flex justify-content-between border-bottom-1 border-gray-100 pb-2">
+                                <span>Escrow Flag</span>
+                                <div class="flex gap-2 align-items-center">
+                                    <i class="pi pi-sliders-h text-gray-400"></i>
+                                    <i class="pi pi-minus text-gray-400"></i>
+                                </div>
+                            </div>
+                            <div class="flex justify-content-between border-bottom-1 border-gray-100 pb-2">
+                                <span>Loan Age</span>
+                                <div class="flex gap-2 align-items-center">
+                                    <i class="pi pi-sliders-h text-gray-400"></i>
+                                    <i class="pi pi-minus text-gray-400"></i>
+                                </div>
+                            </div>
+
+                            <div class="text-center mt-2">
+                                <p:commandLink styleClass="no-underline">
+                                    <span class="text-teal font-bold">Search for field to add</span>
+                                    <i class="pi pi-plus ml-2 text-teal"></i>
+                                </p:commandLink>
+                            </div>
+                        </div>
+                        <div class="text-right mt-2">
+                            <small class="text-gray-400">Saved</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="white-panel p-3">
+                    <div class="flex justify-content-between">
+                        <span class="font-bold text-lg">Segment 2</span>
+                        <i class="pi pi-chevron-up"></i>
+                    </div>
+                    <div class="mt-2">
+                        <div class="field grid">
+                            <label class="col-8">Property Type</label>
+                            <div class="col-4 text-right"><i class="pi pi-sliders-h"></i> - </div>
+                        </div>
+                        <div class="field grid">
+                            <label class="col-8">State</label>
+                            <div class="col-4 text-right"><i class="pi pi-sliders-h"></i> - </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 md:col-6">
+                <div class="flex justify-content-between align-items-center mb-3">
+                    <h2 class="m-0">Report Preview</h2>
+                    <div class="flex align-items-center gap-3">
+                        <span class="text-sm">Include Empty Segments <p:toggleSwitch /></span>
+                        <span class="text-sm">Auto Refresh <p:toggleSwitch /></span>
+                        <p:commandButton value="DOWNLOAD" styleClass="ui-button-outlined text-teal border-teal" />
+                    </div>
+                </div>
+
+                <p:dataTable id="previewTable" value="#{dashboardView.reportData}" var="loan"
+                             size="small" showGridlines="true">
+
+                    <p:column headerText="Active Loan Count" styleClass="text-right">
+                        <h:outputText value="#{loan.activeLoanCount}" />
+                    </p:column>
+
+                    <p:columns value="#{dashboardView.selectedFields}" var="columnName"
+                               headerText="#{columnName}">
+                        <h:outputText value="Data for #{columnName}" />
+                    </p:columns>
+
+                    <p:column headerText="Curr UPB" styleClass="text-right">
+                        <h:outputText value="#{loan.currUPB}">
+                            <f:convertNumber type="currency" currencySymbol="" />
+                        </h:outputText>
+                    </p:column>
+                </p:dataTable>
+            </div>
+        </div>
+
+    </h:form>
+</h:body>
+</html>

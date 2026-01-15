@@ -1,0 +1,74 @@
+/* Color Palette */
+:root {
+    --primary-teal: #0d8a92;
+    --primary-teal-dark: #0a6e75;
+    --dark-sidebar: #2d3748;
+    --bg-gray: #f4f7f9;
+    --border-color: #e2e8f0;
+}
+
+body {
+    background-color: var(--bg-gray);
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Custom Teal Buttons */
+.bg-teal, .ui-button.bg-teal {
+    background-color: var(--primary-teal) !important;
+    border-color: var(--primary-teal) !important;
+    color: white !important;
+}
+
+.bg-teal:hover {
+    background-color: var(--primary-teal-dark) !important;
+}
+
+/* Bordered Download Button */
+.btn-download-outline {
+    background: transparent !important;
+    color: var(--primary-teal) !important;
+    border: 2px solid var(--primary-teal) !important;
+    font-weight: bold !important;
+}
+
+/* Dark Sidebar on Segment Cards */
+.segment-sidebar {
+    background-color: var(--dark-sidebar);
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 10px;
+    gap: 15px;
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.segment-sidebar i {
+    color: #cbd5e0;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* UI Panel/Card Refinement */
+.white-panel {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+
+/* Data Table Customization */
+.ui-datatable thead th {
+    background: #edf2f7 !important;
+    text-transform: capitalize;
+    font-size: 0.85rem;
+    padding: 8px !important;
+}
+
+.ui-datatable .ui-datatable-data tr td {
+    padding: 8px !important;
+    border: 1px solid #f0f0f0 !important;
+}
